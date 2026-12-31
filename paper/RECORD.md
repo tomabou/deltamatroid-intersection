@@ -18,7 +18,7 @@
 
 The [deterministic algorithm](https://hexagonmath.org/2612.04675v2) handles ordered-field weights and alternating matrices in $O(m^5)$ operations and $O(m^3)$ words, counting private indices and one extra index in $m$. The randomized method here allows a nonzero diagonal in characteristic two and a near-matrix-multiplication path bound for small integer weights. A single failure cannot certify infeasibility.
 
-[Compare the thirteen papers](https://github.com/tomabou/math/blob/main/hexagon/README.md) · [日本語で読む](https://github.com/tomabou/math/blob/main/hexagon/README.ja.md)
+[Compare the fourteen papers](https://github.com/tomabou/math/blob/main/hexagon/README.md) · [日本語で読む](https://github.com/tomabou/math/blob/main/hexagon/README.ja.md)
 
 ## From the paper to Lean
 
@@ -41,7 +41,7 @@ bash scripts/verify.sh
 
 ## Editorial history
 
-This manuscript revises [Hexagon 2612.09200v1](https://hexagonmath.org/2612.09200v1). Clarified the success guarantee, the meaning of a failed trial and the projected-input cost model. Linked the public proof revision and the triangle example. The main theorem and Lean proof are unchanged.
+This manuscript revises [Hexagon 2612.09200v1](https://hexagonmath.org/2612.09200v1). Used the triangle example to motivate witness recovery in the abstract. Clarified the success guarantee, the meaning of a failed trial and the projected-input cost model. Linked the public proof revision and the triangle example. The main theorem and Lean proof are unchanged.
 
 ## Building this edition
 

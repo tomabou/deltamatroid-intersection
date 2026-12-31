@@ -2,7 +2,7 @@
 
 **Kazuki Matoya**　改訂稿作成日 2026年12月31日
 
-[Hexagon 2612.09200](https://hexagonmath.org/2612.09200) · [TeX](paper/main.tex) · [保証範囲と改訂履歴](paper/RECORD.md) · [BibTeX](paper/citation.bib) · [13本の比較](https://github.com/tomabou/math/blob/main/hexagon/README.ja.md)
+[Hexagon 2612.09200](https://hexagonmath.org/2612.09200) · [TeX](paper/main.tex) · [保証範囲と改訂履歴](paper/RECORD.md) · [BibTeX](paper/citation.bib) · [14本の比較](https://github.com/tomabou/math/blob/main/hexagon/README.ja.md)
 
 [英語論文](paper/main.pdf) ・ [和文解説](docs/guide-ja.pdf) ・ [図2の操作例](examples/triangle.html) ・ [Lean 主定理](Delta/Main.lean#L50) ・ [証明の対応表](docs/proof-map.md) ・ [検証記録](VERIFICATION.md) ・ [English](README.md)
 
