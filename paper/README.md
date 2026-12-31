@@ -1,10 +1,10 @@
 # Fast Witness Recovery for Weighted Linear Delta-Matroid Intersection
 
-**Kazuki Matoya** · 26 December 2026
+**Kazuki Matoya** · Editorial revision prepared 31 December 2026
 
 [Read the paper](main.pdf) · [Single-file pdfLaTeX source](main.tex) · [Abstract](abstract.txt) · [Guide to the proof](../docs/proof-map.md)
 
-For a first reading, see the comparison with Koana and Wahlström on page 3 and follow the same triangle from Figure 1 to Figure 2. Figure 3 explains which rows disappear in each recursive call. A rank test decides whether the root determinant is identically zero. Individual choices compare the orders of two $2\times 2$ determinants.
+For a first reading, see the comparison with Koana and Wahlström in Table 1 and follow the same triangle from Figure 1 to Figure 2. Figure 3 explains which rows disappear in each recursive call. A rank test decides whether the root determinant is identically zero. Individual choices compare the orders of two $2\times 2$ determinants.
 
 ## Build from the source archive
 
@@ -24,6 +24,6 @@ The script creates `dist/hexagon-source.zip`, extracts **only** `main.tex` into 
 
 ## Source deposit
 
-The English manuscript is self-contained. The companion project is named in Section 11. Only once the project is publicly accessible, change `\repositoryonlinefalse` to `\repositoryonlinetrue` in the preamble and rebuild with `--update` to enable its hyperlink. The source ZIP contains `main.tex` at its root. Keep the Lean sources, companion programs, PDFs, Japanese reading guide, repository history and build logs outside that ZIP. [Submission notes in Japanese](../docs/hexagon.ja.md) include the proposed metadata and the checks to make before public deposit.
+The English manuscript revises [Hexagon 2612.09200v1](https://hexagonmath.org/2612.09200v1). Section 11 links to the public Lean project and identifies its proof inputs at commit [`9b5e57bc60f2`](https://github.com/tomabou/deltamatroid-intersection/tree/9b5e57bc60f285f3674bad76a0fd12a35676eee5). The source ZIP contains `main.tex` at its root. Keep the Lean sources, companion programs, PDFs, Japanese reading guide, repository history and build logs outside that ZIP. See the [Japanese publication and revision notes](../docs/hexagon.ja.md) for version information and build checks.
 
 The paper identifies the proof snapshot by the digest of [PROOF-SHA256SUMS](../PROOF-SHA256SUMS). The [verification record](../VERIFICATION.md) documents what that check covers.

@@ -8,10 +8,8 @@
 \usepackage[scaled=.92]{helvet}
 \renewcommand{\ttdefault}{lmtt}
 
-
 \usepackage{microtype}
-\usepackage[top=27mm,bottom=27mm,left=29mm,right=29mm,headheight=15pt,
-            headsep=15pt,footskip=27pt]{geometry}
+\usepackage{geometry}
 \usepackage{array,booktabs,enumitem,needspace,titlesec,fancyhdr}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,positioning}
@@ -33,15 +31,6 @@
 \ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
 \input{glyphtounicode}
 \pdfgentounicode=1
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{muted}\itshape Weighted linear delta-matroid intersection}
-\fancyhead[R]{\small\color{muted}Kazuki Matoya}
-\fancyfoot[C]{\small\color{ink}\thepage}
-\renewcommand{\headrule}{{\color{hair}\hrule width\headwidth height .4pt}\vskip-.4pt}
-\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.72em}{}
-\titleformat{\subsection}{\large\bfseries\color{ink}}{\color{sea}\thesubsection}{.68em}{}
-\titlespacing*{\section}{0pt}{3.0ex plus .7ex minus .3ex}{1.1ex}
-\titlespacing*{\subsection}{0pt}{2.2ex plus .6ex minus .3ex}{.7ex}
 \newtheoremstyle{statement}{8pt plus 2pt minus 2pt}{8pt plus 2pt minus 2pt}
   {\itshape}{}{\bfseries\color{ink}}{.}{.5em}
   {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\upshape(#3)}}
@@ -82,7 +71,7 @@
 \newcommand{\eqby}[1]{\text{\normalfont\small #1}}
 % Enable the link only when readers can access the companion repository.
 \newif\ifrepositoryonline
-\repositoryonlinefalse
+\repositoryonlinetrue
 \newcommand{\companion}{%
   \ifrepositoryonline
     \href{https://github.com/tomabou/deltamatroid-intersection}{\nolinkurl{tomabou/deltamatroid-intersection}}%
@@ -106,43 +95,116 @@
    \small\begin{enumerate}[leftmargin=2.1em,label=\textcolor{muted}{\arabic*},labelsep=.8em,
                           itemsep=1.6pt,topsep=4pt]}
    {\end{enumerate}\vspace{1pt}{\color{hair}\hrule}\end{minipage}\par\medskip}
-\title{Fast Witness Recovery for Weighted Linear Delta-Matroid Intersection}
-\author{Kazuki Matoya}
-\date{26 December 2026}
+
+% Manuscript metadata. The date is the preparation date of this revision.
+\newcommand{\MSTitle}{Fast Witness Recovery for Weighted Linear Delta-Matroid Intersection}
+\newcommand{\MSPaperTitle}{Fast Witness Recovery for Weighted Linear Delta-Matroid Intersection}
+\newcommand{\MSDisplayTitle}{Fast Witness Recovery for Weighted\\Linear Delta-Matroid Intersection}
+\newcommand{\MSShortTitle}{Witness Recovery for Linear Delta-Matroid Intersection}
+\newcommand{\MSRecord}{Hexagon 2612.09200}
+\newcommand{\MSRecordLink}{https://hexagonmath.org/2612.09200}
+\newcommand{\MSBeforeDate}{Revision of \href{https://hexagonmath.org/2612.09200v1}{v1}\enspace\textperiodcentered\enspace }
+\newcommand{\MSDate}{31 December 2026}
+\newcommand{\MSMain}{thm:main}
+\newcommand{\MSProofSection}{sec:proof}
+\newcommand{\MSProofURL}{https://github.com/tomabou/deltamatroid-intersection/tree/9b5e57bc60f285f3674bad76a0fd12a35676eee5}
+\newcommand{\MSProofID}{9b5e57bc60f2}
+\newcommand{\MSDeclaration}{Delta.weighted\_delta\_intersection}
+\newcommand{\MSProofFile}{https://github.com/tomabou/deltamatroid-intersection/blob/9b5e57bc60f285f3674bad76a0fd12a35676eee5/Delta/Main.lean\#L50}
+\newcommand{\MSTextWidth}{152mm}
+
+% BEGIN MATOYA SERIES | Common pdfLaTeX style | 2026-12-31
+% Load after any manuscript-specific packages. Set MS... metadata before input.
+% The single-file editions contain this block verbatim for offline compilation.
+\RequirePackage{geometry,xcolor,fancyhdr,titlesec,hyperref,etoolbox}
+\providecommand{\MSTextWidth}{158mm}
+\providecommand{\MSAuthor}{Kazuki Matoya}
+\providecommand{\MSOrcid}{0009-0003-6714-827X}
+\providecommand{\MSAuthorPage}{https://github.com/tomabou}
+\providecommand{\MSDisplayTitle}{\MSTitle}
+\providecommand{\MSPaperTitle}{\MSTitle}
+\providecommand{\MSDate}{\today}
+\providecommand{\MSRecord}{Preprint}
+\providecommand{\MSRecordLink}{}
+\providecommand{\MSBeforeDate}{}
+\providecommand{\MSMain}{thm:main}
+\providecommand{\MSProofSection}{sec:verification}
+\providecommand{\MSProofURL}{}
+\providecommand{\MSProofID}{}
+\providecommand{\MSProofFile}{}
+\providecommand{\MSDeclaration}{}
+\providecommand{\MSProofHeading}{Formal verification}
+\providecommand{\MSShortTitle}{\MSTitle}
+\providecommand{\MSIfLink}[2]{\ifdefempty{#1}{#2}{\href{#1}{#2}}}
+\geometry{a4paper,textwidth=\MSTextWidth,top=26mm,bottom=27.5mm,
+  headheight=15pt,headsep=14pt,footskip=29pt,centering}
+\definecolor{MSInk}{HTML}{15364A}
+\definecolor{MSAccent}{HTML}{00635E}
+\definecolor{MSSlate}{HTML}{41576A}
+\definecolor{MSRule}{HTML}{A0BABB}
+\title{\MSTitle}
+\author{\MSAuthor}
+\date{\MSDate}
+\hypersetup{pdfauthor={\MSAuthor},pdftitle={\MSPaperTitle},pdflang={en},
+  pdfdisplaydoctitle=true,colorlinks=true,linkcolor=MSAccent,
+  citecolor=MSAccent,urlcolor=MSAccent,bookmarksnumbered=true}
+\newcommand{\MSRoman}{\fontfamily{lmr}\selectfont}
+\newcommand{\MSSans}{\fontfamily{lmss}\selectfont}
+\newcommand{\MSPageNumber}{{\small\MSSans\color{MSInk}\thepage}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\MSSans\color{MSSlate}\MSShortTitle}
+\fancyhead[R]{\footnotesize\MSSans\color{MSSlate}\MSAuthor}
+\fancyfoot[C]{\MSPageNumber}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{msopening}{\fancyhf{}\fancyfoot[C]{\MSPageNumber}%
+ \renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\MSRoman\bfseries\fontsize{14}{17}\selectfont\color{MSInk}}%
+  {\textcolor{MSAccent}{\thesection}}{.68em}{}
+\titleformat{\subsection}{\normalfont\MSRoman\bfseries\fontsize{12}{15}\selectfont\color{MSInk}}%
+  {\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus .9ex minus .3ex}{1.25ex plus .25ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .7ex minus .2ex}{.85ex plus .25ex}
+\newcommand{\MSRuleLine}[2]{\par\nobreak\nointerlineskip
+  \hbox{\color{#1}\rule{\linewidth}{#2}}\par\nobreak}
+\renewcommand{\maketitle}{%
+  \thispagestyle{msopening}\pdfbookmark[1]{Title and abstract}{msopening}%
+  \begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+  {\MSSans\small\color{MSSlate}\MSIfLink{\MSRecordLink}{\textbf{\MSRecord}}%
+     \hfill\MSBeforeDate\MSDate\par}
+  \vspace{6pt}\MSRuleLine{MSAccent}{.85pt}\vspace{10pt}%
+  {\MSRoman\bfseries\fontsize{18}{21.6}\selectfont\color{MSInk}%
+    \raggedright\MSDisplayTitle\par}
+  \vspace{7pt}%
+  {\MSRoman\large\color{MSInk}\MSAuthor
+    \hfill{\MSSans\footnotesize\href{https://orcid.org/\MSOrcid}{ORCID \MSOrcid}%
+    \hspace{1.2em}\href{\MSAuthorPage}{Contact}}\par}
+  \vspace{8pt}\MSRuleLine{MSRule}{.45pt}\vspace{7pt}%
+  \endgroup}
+\renewenvironment{abstract}{\par\begingroup\small\setlength{\parindent}{0pt}%
+  \setlength{\parskip}{2.5pt}\textbf{\color{MSInk}Abstract.}\enspace\ignorespaces}%
+  {\par\endgroup\nobreak\vspace{6pt}}
+\newcommand{\MSGuide}[1]{%
+  \begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+  \MSRuleLine{MSRule}{.45pt}\vspace{6pt}%
+  {\MSSans\small\bfseries\hyperref[\MSMain]{Theorem~\ref*{\MSMain}}%
+   \hspace{1.3em}\hyperref[\MSProofSection]{\MSProofHeading}%
+   \ifdefempty{\MSProofURL}{}{\hfill\href{\MSProofURL}{Proof sources \texttt{\MSProofID}}}\par}
+  \ifdefempty{\MSProofFile}{}{%
+   \vspace{2pt}{\small\color{MSSlate}\MSSans Lean 4\enspace
+      \href{\MSProofFile}{\texttt{\MSDeclaration}}\par}%
+  }%
+  \vspace{2pt}{\small\color{MSSlate}\raggedright #1\par}%
+  \vspace{6pt}\MSRuleLine{MSRule}{.45pt}\endgroup}
+% END MATOYA SERIES
+
 \begin{document}
-\thispagestyle{plain}
-\begin{center}
-{\fontsize{21}{25}\selectfont\bfseries\color{ink}
-Fast Witness Recovery for Weighted\\
-Linear Delta-Matroid Intersection\par}
-\vspace{10pt}
-{\large Kazuki Matoya\par}
-\vspace{3pt}
-{\small\color{muted}26 December 2026\par}
-\end{center}
-\vspace{.5ex}
-\begin{list}{}{\leftmargin=1.6em\rightmargin=1.6em\topsep=0pt}
-\item[]\small\noindent
-\textbf{\color{sea}Abstract.}\enspace
-For two linear delta-matroids on $N$ elements, Koana and Wahlstr\"om
-showed how to compute the maximum weight of a common feasible set and
-asked how to recover such a set without the factor of $N$ incurred by
-self-reduction. We recover an optimum with high probability using
-$\softO(N^{\omega-1}(N+\sum_e |w_e|))$ unit-cost operations for signed
-integer weights and representations over any common field. Every
-returned set is feasible. Maximum cardinality takes
-$\softO(N^\omega)$ operations. We bound path length in a nonuniform
-arithmetic and comparison model with square multiplication cost
-$O(b^\omega)$. For projected inputs the bound includes both private
-dimensions, and the algorithm returns both projection witnesses.
-Each trial uses one random labeling for the entire adaptive search. A
-quadratic identity guarantees a safe decision at each element, while a
-polynomial kernel basis preserves the order comparisons needed for a
-whole block of decisions. This permits recovery without computing the
-optimal value first. Lean~4 proofs certify the answer, success probability
-and worst-case operation count of the same program.
-\end{list}
-\vspace{1.3ex}
+\maketitle
+\begin{abstract}
+Given two linear delta-matroids on $N$ elements over any common field and signed integer weights, we recover a maximum-weight common feasible set with high probability when one exists. This avoids the factor of $N$ incurred by optimizing separately for each decision. For $N>0$ and square multiplication cost $O(b^\omega)$ at order $b$ with $\omega\ge2$, every random tape uses $\widetilde O(N^{\omega-1}(N+\sum_e |w_e|))$ unit-cost operations in a nonuniform arithmetic and comparison model. Unit weights give $\widetilde O(N^\omega)$. Every returned set is feasible, but a single failure cannot certify infeasibility. For projected inputs we include both private dimensions and one extra index in the size and return both witnesses. One random labeling serves an entire trial. A quadratic identity guides each choice, and a polynomial kernel basis preserves comparisons across a block. Lean 4 proofs cover feasibility, success probability and worst-case path length.
+\end{abstract}
+\MSGuide{Follow the triangle in Section~\ref{sec:idea}, then see Section~\ref{sec:projected} for projection and Section~\ref{sec:proof} for the Lean proof.}
+
 \section{Introduction}\label{sec:intro}
 On four vertices let the red graph have edges $12,34$ and the blue
 graph edges $13,24$. They share no edge, yet both can pair all four
@@ -323,8 +385,9 @@ improvement in the search bound.
 \caption{Comparison on unprojected alternating matrices of order $N$
 with weights in $\{1,\ldots,W\}$. The first three rows count field
 operations in the STACS paper~\cite{KW}. The last counts primitive
-operations in Theorem~\ref{thm:main}'s model. All four guarantees hold
-with high probability.}
+operations along a path of the nonuniform program in
+Theorem~\ref{thm:main}. The requested output is correct with high
+probability in all four rows.}
 \label{tab:history}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
 \toprule
@@ -387,14 +450,31 @@ Kobayashi~\cite{IK} give a weighted linear matroid parity algorithm.
 For explicitly listed even delta-matroid constraints, Kolmogorov's
 preprint~\cite{Kolmogorov} treats a weighted edge constraint problem
 that includes two constraints joined by parallel edges. A list may
-have exponential size in the order of a matrix. For projected
-\emph{alternating} presentations, a separate preprint of the
-author~\cite{Matoya} gives a deterministic primal--dual algorithm
-using $O(m^5)$ operations and $O(m^3)$ words with weights from an
-ordered field. Here the attraction of integer weights is that they
-permit a near-matrix-multiplication bound for small average magnitude.
-The price is randomization and dependence on the magnitudes. This
-paper bounds operations only.
+have exponential size in the order of a matrix.
+
+\lead{Choosing a method for projected inputs}
+Both algorithms below return the public set and both private witnesses
+on success. Write $m=N+|X_1|+|X_2|+1$ for both rows. This is the size
+called $N$ in~\cite{Matoya}.
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Method & Weights & Operation bound\\
+\midrule
+Deterministic~\cite[Thm.~1.1]{Matoya} & Ordered field & $O(m^5)$\\
+Randomized, Corollary~\ref{cor:projected} & Signed integers &
+$\softO(m^{\omega-1}(m+\sum_{e\in E}|w_e|))$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The first method requires alternating matrices, certifies infeasibility
+on failure and uses $O(m^3)$ words. The second allows a nonzero diagonal
+in characteristic two. Its nonuniform path bound approaches the cost of
+matrix multiplication for small average weight magnitude. It gives no
+space bound. A feasible input can yield a suboptimal witness or $\fail$,
+as the triangle in Section~\ref{sec:idea} and its full enumeration
+in Section~\ref{sec:proof} illustrate for one trial.
 
 The next section gives the search idea with three vertices.
 Sections~\ref{sec:polar}--\ref{sec:recover} prove it for a fixed
@@ -1752,7 +1832,9 @@ theorem does not require either as a hypothesis.
 \lead{Reproducibility}
 The companion project
 \companion{}
-pins Lean and mathlib at \code{v4.37.1}. Run
+pins Lean and mathlib at \code{v4.37.1}. For the proof inputs, check out
+\href{https://github.com/tomabou/deltamatroid-intersection/tree/9b5e57bc60f285f3674bad76a0fd12a35676eee5}{commit \code{9b5e57bc60f2}}.
+Run
 \code{bash scripts/verify.sh} from the project root. The checked
 snapshot has 88 library modules and an axiom audit of 19 declarations.
 Their transitive axiom sets contain only \code{propext},
@@ -1763,7 +1845,8 @@ the proof input manifest \code{PROOF-SHA256SUMS} is
 \end{center}
 
 \lead{A finite check of the decision rule}
-The accompanying \code{examples/triangle.py} expands the determinant
+Run \code{python3 examples/triangle.py} from the project root.
+This script expands the determinant
 in~\eqref{eq:pick} directly over $\F_7[z]$ and compares the resulting
 choices with the recursive Python implementation. For the
 tie-breaking rule that keeps the current vertex, in the order
@@ -1797,7 +1880,8 @@ Neither question is settled by a small path length alone.
 
 \lead{AI assistance}
 OpenAI Codex assisted with mathematical development, the Lean
-formalization, verification runs, and drafting this manuscript.
+formalization, verification runs, manuscript drafting and the editorial
+revision of the comparison and reading guide.
 The formal checks cover the Lean statements. The exposition and the
 comparisons with prior work require separate scholarly assessment.
 \clearpage

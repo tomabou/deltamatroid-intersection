@@ -1,6 +1,8 @@
 # 重み付き線形デルタマトロイド交差で最適解を復元する
 
-**Kazuki Matoya**　2026年12月26日
+**Kazuki Matoya**　改訂稿作成日 2026年12月31日
+
+[Hexagon 2612.09200](https://hexagonmath.org/2612.09200) · [TeX](paper/main.tex) · [保証範囲と改訂履歴](paper/RECORD.md) · [BibTeX](paper/citation.bib) · [13本の比較](https://github.com/tomabou/math/blob/main/hexagon/README.ja.md)
 
 [英語論文](paper/main.pdf) ・ [和文解説](docs/guide-ja.pdf) ・ [図2の操作例](examples/triangle.html) ・ [Lean 主定理](Delta/Main.lean#L50) ・ [証明の対応表](docs/proof-map.md) ・ [検証記録](VERIFICATION.md) ・ [English](README.md)
 
@@ -64,4 +66,4 @@ bash scripts/verify.sh
 python3 scripts/build-paper.py
 ```
 
-英語論文だけを収めた `dist/hexagon-source.zip` を作り、空の作業用ディレクトリでその中の `main.tex` から PDF を生成します。[Hexagon 投稿準備メモ](docs/hexagon.ja.md)に、書誌情報、公開リンク、ライセンス、AI 利用申告の確認事項があります。和文解説の [XeLaTeX ソース](docs/guide-ja.tex)は別資料です。
+英語論文だけを収めた `dist/hexagon-source.zip` を作り、空の作業用ディレクトリでその中の `main.tex` から PDF を生成します。[Hexagon 掲載情報と改訂稿の確認手順](docs/hexagon.ja.md)に、公開版との関係、証明の版、AI 利用の範囲をまとめました。和文解説の [XeLaTeX ソース](docs/guide-ja.tex)は別資料です。

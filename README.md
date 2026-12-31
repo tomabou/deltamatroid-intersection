@@ -1,6 +1,8 @@
 # Fast Witness Recovery for Weighted Linear Delta-Matroid Intersection
 
-**Kazuki Matoya** · Preprint and Lean 4 formalization · 26 December 2026
+**Kazuki Matoya** · Preprint and Lean 4 formalization · Editorial revision prepared 31 December 2026
+
+[Hexagon 2612.09200](https://hexagonmath.org/2612.09200) · [Guarantees and revision history](paper/RECORD.md) · [BibTeX](paper/citation.bib) · [Compare all 13 papers](https://github.com/tomabou/math/blob/main/hexagon/README.md)
 
 [Paper (PDF)](paper/main.pdf) · [Illustrated example](examples/triangle.html) · [TeX source](paper/main.tex) · [Main theorem](Delta/Main.lean#L50) · [Proof map](docs/proof-map.md) · [Verification](VERIFICATION.md) · [日本語](README.ja.md)
 
@@ -64,4 +66,4 @@ This checks 93 inputs, builds the Lean 4.37.1 library, audits 19 declarations, c
 python3 scripts/build-paper.py
 ```
 
-This builds a PDF from the sole file in `dist/hexagon-source.zip`. See [typesetting instructions](paper/README.md), [citation metadata](CITATION.cff) and the [Japanese reading guide](docs/guide-ja.pdf). The manuscript discloses use of OpenAI Codex in mathematical development, formalization, verification and writing.
+This builds a PDF from the sole file in `dist/hexagon-source.zip`. See [typesetting instructions](paper/README.md), [citation metadata](CITATION.cff) and the [Japanese reading guide](docs/guide-ja.pdf). The manuscript discloses use of OpenAI Codex in mathematical development, formalization, verification runs, drafting and editorial revision.
